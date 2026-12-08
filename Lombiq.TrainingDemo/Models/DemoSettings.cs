@@ -11,7 +11,7 @@ namespace Lombiq.TrainingDemo.Models;
 public class DemoSettings
 {
     // We will store a simple message for demonstration purposes.
-    public string Message { get; set; }
+    public string? Message { get; set; }
 }
 
 // NEXT STATION: Drivers/DemoSettingsDisplayDriver.cs

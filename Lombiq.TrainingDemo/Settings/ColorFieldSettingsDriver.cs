@@ -17,7 +17,7 @@ public sealed class ColorFieldSettingsDriver : ContentPartFieldDefinitionDisplay
         // Same old Initialize shape helper.
         Initialize<ColorFieldSettings>(
                 $"{nameof(ColorFieldSettings)}_Edit",
-                settings => model.Settings.ToObject<ColorFieldSettings>().CopyTo(settings))
+                settings => model.Settings.ToObject<ColorFieldSettings>()?.CopyTo(settings))
         .Location("Content");
 
     // ColorFieldSettings.Edit.cshtml file will contain the editor inputs.

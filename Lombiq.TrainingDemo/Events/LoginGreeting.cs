@@ -5,8 +5,6 @@
  * login events.
  */
 
-#nullable enable
-
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Localization;
 using OrchardCore.DisplayManagement.Notify;

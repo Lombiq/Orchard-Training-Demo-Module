@@ -14,7 +14,7 @@ namespace Lombiq.TrainingDemo.ViewModels;
 public class PersonPartViewModel : IValidatableObject
 {
     [Required]
-    public string Name { get; set; }
+    public string? Name { get; set; }
 
     [Required]
     public Handedness Handedness { get; set; }
@@ -23,14 +23,14 @@ public class PersonPartViewModel : IValidatableObject
     public DateTime? BirthDateUtc { get; set; }
 
     [BindNever]
-    public PersonPart PersonPart { get; set; }
+    public PersonPart? PersonPart { get; set; }
 
     public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
     {
-        // To use GetService overload you need to add the Microsoft.Extensions.DependencyInjection NuGet package to your
-        // module. This way you can get any service you want just as you've injected them in a constructor.
-        var localizer = validationContext.GetService<IStringLocalizer<PersonPartViewModel>>();
-        var clock = validationContext.GetService<IClock>();
+        // To use GetRequiredService overload you need to add the Microsoft.Extensions.DependencyInjection NuGet package
+        // to your module. This way you can get any service you want just as you've injected them in a constructor.
+        var localizer = validationContext.GetRequiredService<IStringLocalizer<PersonPartViewModel>>();
+        var clock = validationContext.GetRequiredService<IClock>();
 
         if (BirthDateUtc.HasValue && clock.UtcNow < BirthDateUtc.Value.AddYears(18))
         {

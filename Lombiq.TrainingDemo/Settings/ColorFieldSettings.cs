@@ -13,10 +13,10 @@ public class ColorFieldSettings
     public bool Required { get; set; }
 
     // Hint text to be displayed on the editor.
-    public string Hint { get; set; }
+    public string? Hint { get; set; }
 
     // The label to be used on the editor and the display shape.
-    public string Label { get; set; }
+    public string? Label { get; set; }
 
     // Copy the values of the settings into another instance. This is used to populate the view-model in
     // ColorFieldSettingsDriver's Edit method.

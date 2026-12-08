@@ -6,5 +6,5 @@
     directly on to the view model) *@
 
 <div><strong>@Model.Name</strong></div>
-<div>@T["Birth Date: {0}", Model.BirthDateUtc?.ToShortDateString()]</div>
+<div>@T["Birth Date: {0}", Model.BirthDateUtc?.ToShortDateString() ?? string.Empty]</div>
 <div>@T["Handedness: {0}", Model.Handedness]</div>

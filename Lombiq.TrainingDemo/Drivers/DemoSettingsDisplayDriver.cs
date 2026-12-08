@@ -36,7 +36,7 @@ public sealed class DemoSettingsDisplayDriver : SiteDisplayDriver<DemoSettings>
 
     // Here's the EditAsync override to display editor for our site settings on the Dashboard. Note that it has a sync
     // version too.
-    public override async Task<IDisplayResult> EditAsync(ISite model, DemoSettings section, BuildEditorContext context)
+    public override async Task<IDisplayResult?> EditAsync(ISite model, DemoSettings section, BuildEditorContext context)
     {
         // What you really don't want to is to let unauthorized users update site-level settings of your site. So it's
         // really advisable to create a separate permission for managing the settings or the feature related to these
@@ -58,7 +58,7 @@ public sealed class DemoSettingsDisplayDriver : SiteDisplayDriver<DemoSettings>
         .OnGroup(EditorGroupId);
     }
 
-    public override async Task<IDisplayResult> UpdateAsync(ISite model, DemoSettings section, UpdateEditorContext context)
+    public override async Task<IDisplayResult?> UpdateAsync(ISite model, DemoSettings section, UpdateEditorContext context)
     {
         // Since this DisplayDriver is for the ISite object this UpdateAsync will be called every time if a site
         // settings editor is being updated. To make sure that this is for our editor group check it here.
@@ -72,7 +72,7 @@ public sealed class DemoSettingsDisplayDriver : SiteDisplayDriver<DemoSettings>
 
             // Update the view model and the settings model as usual.
             var viewModel = await context.CreateModelAsync<DemoSettingsViewModel>(Prefix);
-            section.Message = viewModel.Message;
+            section.Message = viewModel.Message ?? string.Empty;
         }
 
         return await EditAsync(model, section, context);

@@ -10,9 +10,9 @@ namespace Lombiq.TrainingDemo.Indexes;
 public class PersonPartIndex : MapIndex
 {
     // Here we will reference the ContentItem ID.
-    public string ContentItemId { get; set; }
+    public string? ContentItemId { get; set; }
 
-    // Store the birth date only for demonstration purposes so we can run queries on it.
+    // Store the birthdate only for demonstration purposes so we can run queries on it.
     public DateTime? BirthDateUtc { get; set; }
 
     // Store the handedness only for demonstration purposes so we can show off enum filtering in GraphQL.

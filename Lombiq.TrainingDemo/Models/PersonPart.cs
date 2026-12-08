@@ -19,7 +19,7 @@ public class PersonPart : ContentPart
 {
     // A ContentPart is serialized as a JSON object so you need to keep this in mind when creating properties. For
     // further information check the Json.NET documentation: https://www.newtonsoft.com/json/help/html/Introduction.htm
-    public string Name { get; set; }
+    public string? Name { get; set; }
 
     public Handedness Handedness { get; set; }
     public DateTime? BirthDateUtc { get; set; }

@@ -17,11 +17,11 @@ namespace Lombiq.TrainingDemo.Fields;
 public class ColorField : ContentField
 {
     // This property will store the HEX value of the color.
-    public string Value { get; set; }
+    public string? Value { get; set; }
 
     // This is a name of the color that the user will provide. This is only for demonstration purposes, it will be
     // indexed later.
-    public string ColorName { get; set; }
+    public string? ColorName { get; set; }
 }
 
 // Don't forget to register your content field and the related view models in the Startup.cs static constructor so these

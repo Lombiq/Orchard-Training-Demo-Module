@@ -1,4 +1,5 @@
 using GraphQL;
+using GraphQL.Execution;
 using Lombiq.TrainingDemo.Models;
 using OrchardCore.ContentManagement;
 using OrchardCore.ContentManagement.GraphQL.Queries;
@@ -32,8 +33,9 @@ public class PersonAgeGraphQLFilter : IGraphQLFilter<ContentItem>
         IEnumerable<ContentItem> contentItems,
         IResolveFieldContext context)
     {
-        var (name, value) = context.Arguments.FirstOrDefault(
-            argument => argument.Value.Value is int && argument.Key.StartsWithOrdinal(AgeFilterName));
+        var arguments = context.Arguments ?? new Dictionary<string, ArgumentValue>();
+        var (name, value) = arguments.FirstOrDefault(argument =>
+            argument.Value.Value is int && argument.Key.StartsWithOrdinal(AgeFilterName));
 
         if (name != null && value.Value is int age)
         {
