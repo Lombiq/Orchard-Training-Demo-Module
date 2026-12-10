@@ -13,7 +13,7 @@ namespace Lombiq.TrainingDemo.Services;
 internal sealed class ShapeHidingShapeTableProvider : IShapeTableProvider
 {
     // The whole thing starts with Discover(), and then you can target specific shapes with Describe(). Hiding a shape
-    // can happen in one of the two ways demonstrated below but you don't need both.
+    // can happen in one of the two ways demonstrated below, but you don't need both.
     public ValueTask DiscoverAsync(ShapeTableBuilder builder)
     {
         builder
@@ -26,7 +26,7 @@ internal sealed class ShapeHidingShapeTableProvider : IShapeTableProvider
             {
                 // Check out what happens if you change the Name of a Person Page to contain the word "Hidden" and then view
                 // it on the frontend!
-                if (displaying.Shape is PersonPartViewModel viewModel && viewModel.Name.Contains("Hidden"))
+                if (displaying.Shape is PersonPartViewModel { Name: { } name } && name.Contains("Hidden"))
                 {
                     displaying.ChildContent = HtmlString.Empty;
                 }
