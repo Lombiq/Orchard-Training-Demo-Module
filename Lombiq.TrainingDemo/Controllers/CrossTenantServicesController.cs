@@ -36,7 +36,7 @@ public sealed class CrossTenantServicesController : Controller
     // needs to be a content item ID that you can get e.g. from the URL when you open an item to edit from the admin (it
     // looks something like "4da2sme18cc2k2r5d4w23d4cwj" which is NOT made by a cat walking across the keyboard!).
     [HttpGet, Route("CrossTenantServices")]
-    public async Task<string> Index(string contentItemId)
+    public async Task<string?> Index(string contentItemId)
     {
         // If ModelState is not in a valid state we should abort the action and return null.
         if (!ModelState.IsValid) return null;
@@ -55,7 +55,7 @@ public sealed class CrossTenantServicesController : Controller
 
         // We'll just return the title of the content item from this action but you can do anything else with the item
         // too, like displaying it.
-        string title = null;
+        string? title = null;
 
         // With UsingAsync() we'll create a block where everything is executed within the context of that other tenant.
         // It's a bit similar to being inside a controller action, but remember that all of this is running on the

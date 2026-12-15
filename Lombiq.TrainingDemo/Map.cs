@@ -31,7 +31,7 @@ namespace Lombiq.TrainingDemo;
 public static class Map
 {
 #pragma warning disable S3241 // Methods should not return values that are never used
-    private static T Pointer<T>() => default;
+    private static T? Pointer<T>() => default;
 #pragma warning restore S3241 // Methods should not return values that are never used
 
     [SuppressMessage("CodeQuality", "IDE0051:Remove unused private members", Justification = "It's used but by humans :).")]

@@ -20,7 +20,7 @@ public class TestedServiceTests
     [Theory]
     [InlineData(null)]
     [InlineData("")]
-    public void NullOrEmptyArgumentsShouldThrow(string id)
+    public void NullOrEmptyArgumentsShouldThrow(string? id)
     {
         var service = CreateTestedService(out _);
 

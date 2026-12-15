@@ -57,7 +57,7 @@ public sealed class DemoBackgroundTask : IBackgroundTask
             // Here is an example of disabling a background task programmatically using BackgroundTaskManager. You can
             // use this method from anywhere in the code base. Here you need to get this service from the service
             // provider since it's a scoped service but background tasks are singletons.
-            var backgroundTaskManager = serviceProvider.GetService<BackgroundTaskManager>();
+            var backgroundTaskManager = serviceProvider.GetRequiredService<BackgroundTaskManager>();
 
             // The GetDefaultSettings() extension method will return the settings you defined in the BackgroundTask
             // attribute.

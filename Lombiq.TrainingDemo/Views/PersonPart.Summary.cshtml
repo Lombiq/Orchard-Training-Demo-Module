@@ -1,3 +1,6 @@
 @model PersonPartViewModel
 
-<a display-for="@Model.PersonPart.ContentItem">@Model.Name</a>
+@if (Model.PersonPart?.ContentItem is { } contentItem)
+{
+    <a display-for="@contentItem">@Model.Name</a>
+}

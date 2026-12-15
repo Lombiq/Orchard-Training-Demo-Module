@@ -27,7 +27,7 @@ namespace Lombiq.TrainingDemo.Services;
 public interface ITestedService
 {
     // Just a simple sample method that will retrieve a content item or throw an exception if it can't be found.
-    Task<ContentItem> GetContentItemOrThrowAsync(string id);
+    Task<ContentItem> GetContentItemOrThrowAsync(string? id);
 }
 
 // The implementation of the service follows.
@@ -37,7 +37,7 @@ public class TestedService : ITestedService
 
     public TestedService(IContentManager contentManager) => _contentManager = contentManager;
 
-    public Task<ContentItem> GetContentItemOrThrowAsync(string id)
+    public Task<ContentItem> GetContentItemOrThrowAsync(string? id)
     {
         // As you can see we rigorously check the input. Something we'll surely need to test later!
         if (string.IsNullOrEmpty(id))

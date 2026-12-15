@@ -7,8 +7,8 @@ namespace Lombiq.TrainingDemo.Indexes;
 // records in a table specifically created for this index.
 public class BookIndex : MapIndex
 {
-    public string Author { get; set; }
-    public string Title { get; set; }
+    public string? Author { get; set; }
+    public string? Title { get; set; }
 }
 
 // These IndexProvider services will provide the mappings between the objects stored in the document database and the

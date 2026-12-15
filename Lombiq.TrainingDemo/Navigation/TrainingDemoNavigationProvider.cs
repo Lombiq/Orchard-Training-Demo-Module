@@ -28,7 +28,8 @@ public class TrainingDemoNavigationProvider : MainMenuNavigationProviderBase
 
     protected override void Build(NavigationBuilder builder)
     {
-        var context = _hca.HttpContext;
+        if (_hca.HttpContext is not { } context) return;
+
         builder
             .Add(T["Training Demo"], builder => builder
                 .AddLabel(T["Your First OrchardCore Controller"])

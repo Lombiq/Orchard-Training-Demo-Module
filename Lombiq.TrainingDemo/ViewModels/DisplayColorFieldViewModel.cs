@@ -6,7 +6,7 @@ namespace Lombiq.TrainingDemo.ViewModels;
 
 public class DisplayColorFieldViewModel
 {
-    public ColorField Field { get; set; }
-    public ContentPart Part { get; set; }
-    public ContentPartFieldDefinition PartFieldDefinition { get; set; }
+    public required ColorField Field { get; set; }
+    public required ContentPart Part { get; set; }
+    public required ContentPartFieldDefinition PartFieldDefinition { get; set; }
 }
