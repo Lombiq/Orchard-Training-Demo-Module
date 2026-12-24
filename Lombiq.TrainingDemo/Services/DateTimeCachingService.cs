@@ -109,9 +109,9 @@ public class DateTimeCachingService : IDateTimeCachingService
 
         // If the date time text is not null then parse it to DateTime otherwise use the ILocalClock service to set it
         // to the current date.
-        var cachedDateTime = cachedDateTimeText != null ?
-            DateTime.Parse(cachedDateTimeText, CultureInfo.InvariantCulture) :
-            (await _localClock.GetLocalNowAsync()).DateTime;
+        var cachedDateTime = cachedDateTimeText != null
+            ? DateTime.Parse(cachedDateTimeText, CultureInfo.InvariantCulture)
+            : (await _localClock.GetLocalNowAsync()).DateTime;
 
         // If the date time text is null (meaning it wasn't cached) cache the DateTime object (which in this case is the
         // current date).
