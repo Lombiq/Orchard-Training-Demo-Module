@@ -135,9 +135,9 @@ public sealed class PersonListController : Controller
         // IContentManager.GetAsync() instead.
 
         return "People modified: " +
-            (oldPeople.Count != 0 ?
-                string.Join(", ", oldPeople.Select(person => person.GetOrCreate<PersonPart>().Name)) :
-                "Nobody. Did you create people older than 90?");
+            (oldPeople.Count != 0
+                ? string.Join(", ", oldPeople.Select(person => person.GetOrCreate<PersonPart>().Name))
+                : "Nobody. Did you create people older than 90?");
 
         // That was a quick intro to modifying content items from code. It's a lot more involved than this but it should
         // get you going! Let's see an example of creating content items from scratch too: Follow up with the next

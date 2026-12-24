@@ -12,6 +12,7 @@ using Lombiq.TrainingDemo.Permissions;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using OrchardCore.ContentManagement;
+using System.Diagnostics.CodeAnalysis;
 using System.Threading.Tasks;
 
 namespace Lombiq.TrainingDemo.Controllers;
@@ -28,6 +29,10 @@ namespace Lombiq.TrainingDemo.Controllers;
 // We'll handle authorization within the actions (i.e. API endpoints) so nothing else needed here. Note that API
 // endpoints should most of the time use the "Api" authentication scheme: This is not the same that standard users are
 // authenticated with (via cookies).
+[SuppressMessage(
+    "Security",
+    "S4502:CSRF protections should not be disabled",
+    Justification = "The endpoint only reads content and checks permission using API authentication.")]
 [Authorize(AuthenticationSchemes = "Api"), IgnoreAntiforgeryToken, AllowAnonymous]
 public sealed class ApiController : ControllerBase
 {
