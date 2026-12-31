@@ -3,6 +3,6 @@
           Project="$([MSBuild]::GetPathOfFileAbove('Directory.Build.props', '$(MSBuildThisFileDirectory)..'))" />
 
   <PropertyGroup Condition="'$(OrchardCoreVersion)' == ''">
-    <OrchardCoreVersion>3.0.1</OrchardCoreVersion>
+    <OrchardCoreVersion>3.0.2</OrchardCoreVersion>
   </PropertyGroup>
 </Project>
